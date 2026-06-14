@@ -1,0 +1,25 @@
+# Danh sách công việc triển khai KidBot
+
+- [/] Tạo cấu trúc giao diện chính và phong cách thiết kế (`index.html`, `style.css`)
+  - [ ] Thiết kế shell ứng dụng với giao diện Glassmorphism cao cấp
+  - [ ] Tạo menu điều hướng giữa Robot, Dashboard phụ huynh, Hồ sơ bé, và Kho trò chơi
+- [ ] Phát triển mô-đun Cá nhân hóa Hồ sơ (`app.js`)
+  - [ ] Lưu trạng thái người dùng hiện tại (Nhóc Minh, Bé Lan, Cu Tuấn)
+  - [ ] Đồng bộ hóa cấp độ, điểm số, danh mục từ vựng học được vào LocalStorage để giả lập bộ nhớ thực tế
+- [ ] Xây dựng mô hình mô phỏng Robot thông minh (`modules/robot.js`)
+  - [ ] Vẽ Robot bằng SVG động (mắt chớp, phản ứng cảm xúc, hiệu ứng bay lơ lửng)
+  - [ ] Tích hợp Text-to-Speech (TTS) đọc song ngữ Anh - Việt phù hợp với từng độ tuổi
+  - [ ] Hiệu ứng audio wave miệng robot chuyển động khớp với giọng nói phát ra
+- [ ] Tích hợp camera AI nhận diện vật thể (`modules/vision.js`)
+  - [ ] Nhúng thư viện TensorFlow.js COCO-SSD qua CDN để nhận diện vật thể thời gian thực
+  - [ ] Tạo giao diện camera công nghệ cao với tia quét laser và thông tin viền bounding box
+  - [ ] Xây dựng "Phòng chơi ảo" (Virtual Playroom) gồm các thẻ đồ vật mẫu để mô phỏng quét camera nếu không dùng webcam
+- [ ] Xây dựng Báo cáo và Dashboard phụ huynh (`modules/parent.js`)
+  - [ ] Tích hợp Chart.js vẽ biểu đồ danh mục học tập của bé
+  - [ ] Tạo Timeline lịch sử quét vật thể chi tiết
+  - [ ] Sinh các gợi ý học tập thông minh (AI Insights) theo sở thích của trẻ
+- [ ] Triển khai Game Center & Trương tác giọng nói STT (`modules/game.js`)
+  - [ ] Xây dựng game "Truy tìm vật thể" (Robot yêu cầu vật thể cụ thể -> Bé đưa lên camera -> Xác nhận thành công)
+  - [ ] Thiết lập chế độ trắc nghiệm kiểm tra từ vựng
+  - [ ] Tích hợp Web Speech API Speech-to-Text để bé nói chuyện trực tiếp với Robot
+- [ ] Kiểm thử tổng thể và tối ưu hiệu ứng chuyển động

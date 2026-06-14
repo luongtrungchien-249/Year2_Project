@@ -1,0 +1,7 @@
+{
+    "api_key": "YOUR_OPENAI_API_KEY_HERE",
+    "base_url": "YOUR_LOCAL_LLM_BASE_URL",
+    "model": "YOUR_LOCAL_MODEL_NAME",
+    "temperature": 0.7,
+    "max_tokens": 1500
+}

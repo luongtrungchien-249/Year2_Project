@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clean Architecture LLM Agent Console</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Panel for configurations -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-robot brand-icon"></i>
+                <h2>Agent<span>LLM</span></h2>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3><i class="fa-solid fa-gears"></i> Cấu hình LLM</h3>
+                <div class="config-form">
+                    <div class="form-group">
+                        <label for="provider-select">LLM Provider</label>
+                        <select id="provider-select" class="form-control">
+                            <option value="local">Localhost (Ollama/LM Studio)</option>
+                            <option value="openai">OpenAI Cloud API</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="url-group">
+                        <label for="base-url">Base URL</label>
+                        <input type="text" id="base-url" class="form-control" placeholder="http://localhost:11434/v1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="model-name">Model Name</label>
+                        <input type="text" id="model-name" class="form-control" placeholder="qwen2.5:7b">
+                        <small class="help-text">Ví dụ: qwen2.5:7b, gpt-4o-mini, llama3</small>
+                    </div>
+
+                    <div class="form-group hidden" id="key-group">
+                        <label for="api-key">API Key</label>
+                        <div class="password-input">
+                            <input type="password" id="api-key" class="form-control" placeholder="sk-...">
+                            <i class="fa-solid fa-eye toggle-password" id="toggle-key"></i>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label for="temperature">Temperature</label>
+                            <input type="number" id="temperature" class="form-control" min="0" max="2" step="0.1" value="0.7">
+                        </div>
+                        <div class="form-group half">
+                            <label for="max-tokens">Max Tokens</label>
+                            <input type="number" id="max-tokens" class="form-control" min="1" max="8000" step="100" value="1500">
+                        </div>
+                    </div>
+
+                    <button id="save-config-btn" class="btn btn-primary btn-block">
+                        <i class="fa-solid fa-floppy-disk"></i> Lưu Cấu Hình
+                    </button>
+                </div>
+            </div>
+
+            <div class="sidebar-section tools-section">
+                <h3><i class="fa-solid fa-screwdriver-wrench"></i> Registered Tools</h3>
+                <div class="tools-list">
+                    <div class="tool-card">
+                        <span class="tool-name">calculate</span>
+                        <p class="tool-desc">Tính toán biểu thức toán học bằng SymPy.</p>
+                    </div>
+                    <div class="tool-card">
+                        <span class="tool-name">list_directory</span>
+                        <p class="tool-desc">Xem danh sách các file có sẵn trong thư mục.</p>
+                    </div>
+                    <div class="tool-card">
+                        <span class="tool-name">read_local_file</span>
+                        <p class="tool-desc">Đọc nội dung văn bản từ một file local.</p>
+                    </div>
+                    <div class="tool-card">
+                        <span class="tool-name">write_local_file</span>
+                        <p class="tool-desc">Tạo hoặc cập nhật nội dung một file local.</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Console / Chat Panel -->
+        <main class="main-content">
+            <header class="main-header">
+                <div class="header-info">
+                    <div class="status-indicator active" id="agent-status-dot"></div>
+                    <div>
+                        <h1 id="header-title">Console Hoạt Động của Agent</h1>
+                        <p id="header-status-text" class="sub-text">Cấu trúc sạch (Clean Architecture) | Localhost</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button id="clear-console-btn" class="btn btn-secondary">
+                        <i class="fa-solid fa-trash-can"></i> Xóa Console
+                    </button>
+                    <div class="mode-toggle">
+                        <button id="mode-agent" class="toggle-btn active">Agent (Tools)</button>
+                        <button id="mode-chat" class="toggle-btn">Direct Chat</button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Execution log screen / chat container -->
+            <div class="chat-container" id="chat-container">
+                <div class="system-message card">
+                    <div class="card-icon"><i class="fa-solid fa-circle-info"></i></div>
+                    <div class="card-body">
+                        <h4>Chào mừng tới Clean Architecture Agent Console!</h4>
+                        <p>Hệ thống này được tổ chức theo cấu trúc Clean Architecture với phân lớp nghiệp vụ tách rời hoàn toàn khỏi Framework. Bạn hãy đặt câu hỏi để Agent xử lý theo chu trình <strong>ReAct (Thought -> Action -> Observation)</strong>.</p>
+                        <div class="suggestions">
+                            <button class="suggest-btn" data-query="Tính toán biểu thức sau: (15 * 8) + (240 / 6) - 12">🧮 Tính toán phức tạp</button>
+                            <button class="suggest-btn" data-query="Liệt kê các file trong thư mục hiện tại">📂 Liệt kê file</button>
+                            <button class="suggest-btn" data-query="Tạo một file có tên task_notes.txt với nội dung ghi chép kế hoạch làm việc tuần sau của một AI Engineer. Sau đó đọc lại nội dung file đó để xác nhận.">📝 Tạo & Đọc file</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Typing Input Area -->
+            <footer class="input-footer">
+                <form id="chat-form" class="chat-form">
+                    <input type="text" id="user-input" placeholder="Nhập yêu cầu cho Agent ở đây..." autocomplete="off" required>
+                    <button type="submit" id="send-btn" class="btn btn-primary btn-round">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+            </footer>
+        </main>
+    </div>
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
