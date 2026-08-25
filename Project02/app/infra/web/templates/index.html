@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI Agent Enterprise Console - ChatGPT UI Experience">
+  <title>{{ title }}</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="chatgpt-layout">
+    
+    <!-- Left Sidebar -->
+    <aside class="chatgpt-sidebar" id="sidebar">
+      <!-- Top Action: New Chat -->
+      <div class="sidebar-top">
+        <button type="button" class="btn-new-chat" id="new-chat-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+          <span>Đoạn chat mới</span>
+        </button>
+        <button type="button" class="btn-icon-toggle" id="sidebar-close-btn" title="Đóng thanh bên">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+            <line x1="9" y1="3" x2="9" y2="21"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Chat History List -->
+      <div class="chat-history-section">
+        <div class="history-group-title">Hôm nay</div>
+        <div class="history-list" id="history-list">
+          <div class="history-item active">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+            <span class="history-item-text">AI Agent Session Hiện Tại</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom User & Settings Card -->
+      <div class="sidebar-footer">
+        <button type="button" class="btn-footer-item" id="settings-open-btn">
+          <div class="user-avatar">
+            <span>⚡</span>
+          </div>
+          <div class="user-info">
+            <span class="user-name">Cấu hình Mô hình & Sandbox</span>
+            <span class="user-plan" id="current-model-badge">gpt-4o-mini</span>
+          </div>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Chat Surface -->
+    <main class="chatgpt-main">
+      
+      <!-- Top Navigation Bar -->
+      <header class="chatgpt-header">
+        <div class="header-left">
+          <button type="button" class="btn-sidebar-toggle" id="sidebar-open-btn" title="Mở thanh bên">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+              <line x1="9" y1="3" x2="9" y2="21"/>
+            </svg>
+          </button>
+          
+          <!-- Model Selector Dropdown -->
+          <div class="model-dropdown-wrap">
+            <button type="button" class="model-select-btn" id="model-select-trigger">
+              <span id="header-model-name">Agent 4o Mini</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <div class="header-pill">
+            <span class="status-indicator"></span>
+            <span>Sandbox Active</span>
+          </div>
+          <div class="header-pill">
+            <span>Tokens: <strong id="tokens-counter">0</strong></span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Scrollable Message View Area -->
+      <div class="chatgpt-scroll-area" id="scroll-area">
+        <div class="chatgpt-container">
+          
+          <!-- Welcome Hero Section (Visible on initial state) -->
+          <div class="welcome-hero" id="welcome-hero">
+            <div class="hero-logo">
+              <div class="logo-inner">⚡</div>
+            </div>
+            <h2>Tôi có thể giúp gì cho bạn hôm nay?</h2>
+            
+            <div class="prompt-grid">
+              <button type="button" class="prompt-card" data-prompt="Tính giá trị biểu thức đại số: (125 * 8) + sqrt(144) - 50">
+                <div class="prompt-card-icon">🧮</div>
+                <div class="prompt-card-text">
+                  <strong>Tính toán chính xác</strong>
+                  <span>Giải biểu thức đại số phức tạp bằng SymPy</span>
+                </div>
+              </button>
+
+              <button type="button" class="prompt-card" data-prompt="Liệt kê tất cả các file hiện có trong thư mục sandbox.">
+                <div class="prompt-card-icon">📂</div>
+                <div class="prompt-card-text">
+                  <strong>Khám phá Sandbox</strong>
+                  <span>Liệt kê danh sách file trong vùng lưu trữ an toàn</span>
+                </div>
+              </button>
+
+              <button type="button" class="prompt-card" data-prompt="Tạo file note.txt trong sandbox với nội dung: 'Báo cáo công việc từ Autonomous AI Agent'">
+                <div class="prompt-card-icon">📝</div>
+                <div class="prompt-card-text">
+                  <strong>Tạo & Ghi file Sandbox</strong>
+                  <span>Ghi tài liệu mới vào isolated storage</span>
+                </div>
+              </button>
+
+              <button type="button" class="prompt-card" data-prompt="Đọc nội dung của file note.txt trong thư mục sandbox.">
+                <div class="prompt-card-icon">📖</div>
+                <div class="prompt-card-text">
+                  <strong>Đọc file tài liệu</strong>
+                  <span>Phân tích nội dung file từ sandbox độc lập</span>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Messages Stream Container -->
+          <div class="messages-stream" id="messages-stream"></div>
+
+        </div>
+      </div>
+
+      <!-- Bottom Floating Input Area -->
+      <footer class="chatgpt-input-area">
+        <div class="chatgpt-input-wrapper">
+          <form class="chatgpt-input-box" id="chat-form">
+            <textarea
+              id="prompt-textarea"
+              class="prompt-textarea"
+              placeholder="Nhập tin nhắn cho AI Agent..."
+              rows="1"
+            ></textarea>
+
+            <div class="input-actions-row">
+              <div class="input-tools-indicator" title="Các công cụ đang sẵn sàng">
+                <span class="tool-tag">🧮 calculate</span>
+                <span class="tool-tag">📁 sandbox_files</span>
+              </div>
+
+              <button type="submit" id="send-button" class="btn-send-round" disabled title="Gửi">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="19" x2="12" y2="5"/>
+                  <polyline points="5 12 12 5 19 12"/>
+                </svg>
+              </button>
+            </div>
+          </form>
+
+          <p class="chatgpt-disclaimer">
+            AI Agent Enterprise có thể mắc lỗi. Toàn bộ thao tác file được bảo vệ trong Sandbox an toàn.
+          </p>
+        </div>
+      </footer>
+
+    </main>
+
+  </div>
+
+  <!-- Settings Modal (ChatGPT style) -->
+  <div class="modal-backdrop" id="settings-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>Cài đặt Hệ thống & Mô hình</h3>
+        <button type="button" class="btn-modal-close" id="settings-close-btn">&times;</button>
+      </div>
+
+      <form id="settings-form" class="modal-body">
+        <div class="setting-row">
+          <label for="modal-model-select">Mô hình AI (LLM Model)</label>
+          <select id="modal-model-select" class="form-control">
+            <option value="mock">Offline Simulator (Mock Agent)</option>
+            <option value="gpt-4o-mini" selected>OpenAI - gpt-4o-mini (Khuyên dùng)</option>
+            <option value="gpt-4o">OpenAI - gpt-4o</option>
+            <option value="qwen2.5:7b">Ollama Local - qwen2.5:7b</option>
+            <option value="llama3.1:8b">Ollama Local - llama3.1:8b</option>
+          </select>
+        </div>
+
+        <div class="setting-row">
+          <label for="modal-api-key">OpenAI API Key</label>
+          <input type="password" id="modal-api-key" class="form-control" placeholder="sk-..." autocomplete="off">
+          <small>Key được lưu an toàn trong file cấu hình cục bộ của bạn.</small>
+        </div>
+
+        <div class="setting-row">
+          <label for="modal-base-url">Custom Base URL (Tùy chọn cho Ollama / vLLM)</label>
+          <input type="text" id="modal-base-url" class="form-control" placeholder="http://localhost:11434/v1">
+        </div>
+
+        <div class="setting-row">
+          <div class="label-with-val">
+            <label for="modal-temp">Nhiệt độ sáng tạo (Temperature)</label>
+            <strong id="modal-temp-val">0.7</strong>
+          </div>
+          <input type="range" id="modal-temp" min="0.0" max="1.5" step="0.1" value="0.7">
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="modal-cancel-btn">Hủy</button>
+          <button type="submit" class="btn-primary-action">Lưu Cấu Hình</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Client Application Script -->
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
